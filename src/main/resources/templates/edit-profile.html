@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5ff;
+            margin: 0;
+        }
+
+        .container {
+            width: 420px;
+            max-width: 90%;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #3046a5;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #3046a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e317f;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #3046a5;
+            text-decoration: none;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+<nav class="app-navbar">
+    <a class="brand-lockup" href="/dashboard"><span class="brand-mark">O</span><span>Exam Portal</span></a>
+    <div class="nav-links"><a th:href="@{/profile}">Back to profile</a></div>
+</nav>
+<main class="page-shell page-shell-narrow">
+    <div class="page-heading">
+        <span class="eyebrow">Account settings</span>
+        <h1>Edit your profile</h1>
+        <p>Update your details below. Your username stays the same.</p>
+    </div>
+    <form class="profile-form surface-card" th:action="@{/update-profile}" method="post">
+        <div class="profile-field">
+            <label class="form-label" for="edit-student-name">Student name</label>
+            <input id="edit-student-name" class="form-control" type="text"
+                   name="studentName"
+                   th:value="${studentName}"
+                   required>
+        </div>
+        <div class="profile-field">
+            <label class="form-label" for="edit-email">Email address</label>
+            <input id="edit-email" class="form-control" type="email"
+                   name="email"
+                   th:value="${email}"
+                   required>
+        </div>
+        <div class="profile-field">
+            <label class="form-label" for="edit-phone">Phone number</label>
+            <input id="edit-phone" class="form-control" type="tel"
+                   name="phone"
+                   th:value="${phone}"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   required>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            <a th:href="@{/profile}" class="btn btn-outline-primary">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

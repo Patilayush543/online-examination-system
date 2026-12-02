@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f5ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .register-box {
+            background: white;
+            width: 420px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #3046a5;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #3046a5;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #3046a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1e317f;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #3046a5;
+            text-decoration: none;
+        }
+
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+<main class="auth-shell">
+    <section class="auth-visual">
+        <a class="brand-lockup" href="/">
+            <span class="brand-mark">O</span>
+            <span>Exam Portal</span>
+        </a>
+        <div>
+            <span class="eyebrow text-white">Start your journey</span>
+            <h1>One account. A world of knowledge.</h1>
+            <p>Set up your student profile and get ready for your next assessment.</p>
+        </div>
+        <p class="mb-0 small">A simple, organized home for your examinations.</p>
+    </section>
+    <section class="auth-panel">
+        <div class="auth-card register-box">
+            <span class="eyebrow">Student workspace</span>
+            <h1>Create your account</h1>
+            <p class="auth-subtitle">A few details are all you need to get started.</p>
+            <div class="alert alert-danger auth-alert error" role="alert" th:if="${error}" th:text="${error}"></div>
+            <form th:action="@{/register}" method="post">
+                <label class="form-label" for="register-fullname">Full name</label>
+                <input id="register-fullname" class="form-control" type="text"
+                       name="fullname"
+                       placeholder="Full Name"
+                       required>
+                <label class="form-label" for="register-email">Email address</label>
+                <input id="register-email" class="form-control" type="email"
+                       name="email"
+                       placeholder="Email Address"
+                       required>
+                <label class="form-label" for="register-username">Username</label>
+                <input id="register-username" class="form-control" type="text"
+                       name="username"
+                       placeholder="Create Username"
+                       required>
+                <label class="form-label" for="register-password">Password</label>
+                <input id="register-password" class="form-control" type="password"
+                       name="password"
+                       placeholder="Create Password"
+                       required>
+                <label class="form-label" for="register-confirm-password">Confirm password</label>
+                <input id="register-confirm-password" class="form-control" type="password"
+                       name="confirmPassword"
+                       placeholder="Confirm Password"
+                       required>
+                <button class="btn btn-primary w-100 mt-2" type="submit">Create account</button>
+            </form>
+            <div class="auth-links">Already registered? <a href="/login">Sign in</a></div>
+            <div class="auth-links"><a href="/">← Back to home</a></div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f5ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            width: 380px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #3046a5;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #3046a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1e317f;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #3046a5;
+            text-decoration: none;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+<main class="auth-shell">
+    <section class="auth-visual">
+        <a class="brand-lockup" href="/">
+            <span class="brand-mark">O</span>
+            <span>Exam Portal</span>
+        </a>
+        <div>
+            <span class="eyebrow text-white">A focused space to learn</span>
+            <h1>Show what you know.</h1>
+            <p>Sign in to find your next assessment, work at your pace, and see your progress.</p>
+        </div>
+        <p class="mb-0 small">Secure access for students and administrators.</p>
+    </section>
+    <section class="auth-panel">
+        <div class="auth-card login-box">
+            <span class="eyebrow">Student workspace</span>
+            <h1>Welcome back</h1>
+            <p class="auth-subtitle">Enter your details to continue to your dashboard.</p>
+            <div class="alert alert-danger auth-alert error" role="alert" th:if="${error}" th:text="${error}"></div>
+            <form th:action="@{/login}" method="post">
+                <label class="form-label" for="login-username">Username</label>
+                <input id="login-username" class="form-control" type="text"
+                       name="username"
+                       placeholder="Enter Username"
+                       required>
+                <label class="form-label" for="login-password">Password</label>
+                <input id="login-password" class="form-control" type="password"
+                       name="password"
+                       placeholder="Enter Password"
+                       required>
+                <button class="btn btn-primary w-100" type="submit">Sign in</button>
+            </form>
+            <p class="demo-hint">Admin demo: <strong>admin / admin123</strong></p>
+            <div class="auth-links">New to the portal? <a href="/register">Create a student account</a></div>
+            <div class="auth-links"><a href="/">← Back to home</a> <span class="mx-1">·</span> <a href="/admin">Admin Portal</a></div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
