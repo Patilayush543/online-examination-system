@@ -29,38 +29,13 @@ public class QuestionController {
             return "redirect:/exams";
         }
 
-        if (!exam.equals("java") &&
-            !exam.equals("dbms") &&
-            !exam.equals("web") &&
-            !exam.equals("ds")) {
-
+        String examName = questionService.getExams().get(exam);
+        if (examName == null) {
             return "redirect:/exams";
         }
 
         model.addAttribute("exam", exam);
-
-        switch (exam) {
-            case "java":
-                model.addAttribute("examName", "Java Programming");
-                break;
-
-            case "dbms":
-                model.addAttribute("examName", "Database Management System");
-                break;
-
-            case "web":
-                model.addAttribute("examName", "Web Technology");
-                break;
-
-            case "software":
-                model.addAttribute("examName", "Software Engineering");
-                break;
-
-            case "ds":
-                model.addAttribute("examName", "Data Structures");
-                break;
-        }
-
+        model.addAttribute("examName", examName);
         model.addAttribute("questions",
                 questionService.getQuestions(exam));
 

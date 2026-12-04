@@ -2,6 +2,8 @@ package com.example.onlineexaminationsystem;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,12 +14,43 @@ import org.springframework.stereotype.Service;
 public class QuestionService {
 
     private final Map<String, List<Question>> questionBank = new ConcurrentHashMap<>();
+    private final Map<String, String> exams = new LinkedHashMap<>();
 
     public QuestionService() {
+        exams.put("java", "Java Programming");
+        exams.put("ds", "Data Structures");
+        exams.put("dbms", "Database Management System");
+        exams.put("web", "Web Technology");
         questionBank.put("java", createSampleQuestions("java"));
         questionBank.put("ds", createSampleQuestions("ds"));
         questionBank.put("dbms", createSampleQuestions("dbms"));
         questionBank.put("web", createSampleQuestions("web"));
+    }
+
+    public synchronized Map<String, String> getExams() {
+        return new LinkedHashMap<>(exams);
+    }
+
+    public synchronized String addSubject(String subjectName) {
+        if (subjectName == null || subjectName.trim().isEmpty() || subjectName.trim().length() > 80) {
+            throw new IllegalArgumentException("Enter a subject name with 1 to 80 characters.");
+        }
+
+        String name = subjectName.trim();
+        String key = name.toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-|-$", "");
+        if (key.isEmpty()) {
+            throw new IllegalArgumentException("Subject names must include letters or numbers.");
+        }
+        if (exams.containsKey(key) || exams.values().stream().anyMatch(existing ->
+                existing.equalsIgnoreCase(name))) {
+            throw new IllegalArgumentException("That subject already exists.");
+        }
+
+        exams.put(key, name);
+        questionBank.put(key, new ArrayList<>());
+        return key;
     }
 
     public List<Question> getQuestions(String exam) {

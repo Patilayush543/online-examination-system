@@ -27,14 +27,11 @@ public class ExamController {
             return "redirect:/login";
         }
 
-        Map<String, String> exams = new LinkedHashMap<>();
-
-        exams.put("java", "Java Programming");
-        exams.put("ds", "Data Structures");
-        exams.put("dbms", "Database Management System");
-        exams.put("web", "Web Technology");
-
+        Map<String, String> exams = questionService.getExams();
+        Map<String, Integer> questionCounts = new LinkedHashMap<>();
+        exams.keySet().forEach(exam -> questionCounts.put(exam, questionService.getQuestions(exam).size()));
         model.addAttribute("exams", exams);
+        model.addAttribute("questionCounts", questionCounts);
 
         return "exam";
     }

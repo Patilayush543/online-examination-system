@@ -15,7 +15,7 @@ A full-stack Spring Boot MCQ examination portal with Student and Admin workflows
 ### Admin Portal
 
 - View the admin dashboard.
-- Add and browse MCQ questions for Java Programming, Data Structures, Database Management System, and Web Technology.
+- Add subjects and create or browse MCQ questions for each subject.
 
 ## Technology
 
@@ -26,16 +26,13 @@ A full-stack Spring Boot MCQ examination portal with Student and Admin workflows
 - Maven
 - Multi-stage Docker image for Render
 
-> **Storage note:** The H2 datasource and JPA dependency are configured, but the current application stores student accounts and questions in in-memory Java collections rather than persisting them through JPA. The demo admin and sample questions are initialized when the app starts; registered students and questions added through the admin portal are lost when the process restarts.
+> **Storage note:** The H2 datasource and JPA dependency are configured, but the current application stores student accounts, subjects, and questions in in-memory Java collections rather than persisting them through JPA. The configured admin account and sample questions are initialized when the app starts; registered students, subjects, and questions added through the admin portal are lost when the process restarts.
 
-## Demo Credentials
+## Accounts
 
-| Role | Username | Email | Password |
-|---|---|---|---|
-| Admin | `admin` | `admin@example.com` | `admin123` |
-| Student | No default account | No default account | Register a student account first |
+To enable the administrator account, set the `ADMIN_PASSWORD` environment variable before starting the application. The admin username is `admin`; the admin account is disabled when no password is configured. Students can register from the portal before logging in.
 
-The sample question bank contains 10 questions for each of the four exam subjects. Students can register from the portal before logging in.
+The sample question bank contains 10 questions for each of the four exam subjects.
 
 ## Project Structure
 

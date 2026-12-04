@@ -10,6 +10,12 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class InstructionsController {
 
+    private final QuestionService questionService;
+
+    public InstructionsController(QuestionService questionService) {
+        this.questionService = questionService;
+    }
+
     @GetMapping("/instructions")
     public String showInstructions(
             @RequestParam("exam") String exam,
@@ -19,32 +25,14 @@ public class InstructionsController {
             return "redirect:/login";
         }
 
-        String examName;
-
-        switch (exam) {
-
-            case "java":
-                examName = "Java Programming";
-                break;
-
-            case "dbms":
-                examName = "Database Management System";
-                break;
-
-            case "web":
-                examName = "Web Technology";
-                break;
-
-            case "ds":
-                examName = "Data Structures";
-                break;
-
-            default:
-                return "redirect:/exams";
+        String examName = questionService.getExams().get(exam);
+        if (examName == null) {
+            return "redirect:/exams";
         }
 
         model.addAttribute("exam", exam);
         model.addAttribute("examName", examName);
+        model.addAttribute("questionCount", questionService.getQuestions(exam).size());
 
         return "instruction";
     }

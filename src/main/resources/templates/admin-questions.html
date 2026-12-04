@@ -88,6 +88,20 @@
                 </form>
             </section>
 
+            <section class="admin-card surface-card" id="subject-form">
+                <span class="eyebrow">Subject setup</span>
+                <h2 class="h4 mt-2">Add a subject</h2>
+                <p>Create a subject first, then add its questions using the question editor above.</p>
+                <form th:action="@{/admin/subjects}" method="post">
+                    <div class="form-field form-field-wide">
+                        <label class="form-label" for="subjectName">Subject name</label>
+                        <input class="form-control" id="subjectName" name="subjectName"
+                               maxlength="80" required>
+                    </div>
+                    <button class="btn btn-outline-primary mt-3" type="submit">Add subject</button>
+                </form>
+            </section>
+
             <section class="admin-card surface-card">
                 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
                     <div>

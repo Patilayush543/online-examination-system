@@ -9,6 +9,12 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class DashboardController {
 
+    private final QuestionService questionService;
+
+    public DashboardController(QuestionService questionService) {
+        this.questionService = questionService;
+    }
+
     @GetMapping("/dashboard")
     public String showDashboard(HttpSession session, Model model) {
         Object username = session.getAttribute("username");
@@ -23,6 +29,7 @@ public class DashboardController {
         }
 
         model.addAttribute("studentName", student.getFullname());
+        model.addAttribute("subjectCount", questionService.getExams().size());
         return "dashboard";
     }
 }

@@ -21,10 +21,11 @@ public class AdminController {
     }
 
     @GetMapping("/admin")
-    public String showAdminDashboard(HttpSession session) {
+    public String showAdminDashboard(HttpSession session, Model model) {
         if (!isAdmin(session)) {
             return "redirect:/login";
         }
+        model.addAttribute("subjectCount", questionService.getExams().size());
         return "admin-dashboard";
     }
 
@@ -38,6 +39,32 @@ public class AdminController {
         }
         addQuestionPageData(model, exam);
         return "admin-questions";
+    }
+
+    @GetMapping("/admin/subjects")
+    public String showSubjects(HttpSession session) {
+        if (!isAdmin(session)) {
+            return "redirect:/login";
+        }
+        return "redirect:/admin/questions#subject-form";
+    }
+
+    @PostMapping("/admin/subjects")
+    public String addSubject(
+            @RequestParam String subjectName,
+            HttpSession session,
+            Model model) {
+        if (!isAdmin(session)) {
+            return "redirect:/login";
+        }
+        try {
+            String exam = questionService.addSubject(subjectName);
+            return "redirect:/admin/questions?exam=" + exam;
+        } catch (IllegalArgumentException exception) {
+            addQuestionPageData(model, "java");
+            model.addAttribute("error", exception.getMessage());
+            return "admin-questions";
+        }
     }
 
     @PostMapping("/admin/questions")
@@ -63,7 +90,7 @@ public class AdminController {
             questionService.addQuestion(exam, question.trim(), optionA.trim(), optionB.trim(),
                     optionC.trim(), optionD.trim(), correctAnswer);
         } catch (IllegalArgumentException exception) {
-            addQuestionPageData(model, "java");
+            addQuestionPageData(model, exam);
             model.addAttribute("error", "Select a valid examination.");
             return "admin-questions";
         }
@@ -71,11 +98,7 @@ public class AdminController {
     }
 
     private void addQuestionPageData(Model model, String selectedExam) {
-        Map<String, String> exams = new LinkedHashMap<>();
-        exams.put("java", "Java Programming");
-        exams.put("ds", "Data Structures");
-        exams.put("dbms", "Database Management System");
-        exams.put("web", "Web Technology");
+        Map<String, String> exams = questionService.getExams();
         if (!exams.containsKey(selectedExam)) {
             selectedExam = "java";
         }

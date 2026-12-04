@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -104,33 +104,17 @@
         <p>Review the exam details, read the instructions, and start when you’re ready.</p>
     </div>
     <section class="exam-grid">
-        <article class="exam-card surface-card">
-            <span class="action-icon">JV</span>
-            <h3>Java Programming</h3>
-            <p>Test your knowledge of Java fundamentals and object-oriented programming.</p>
-            <div class="exam-meta"><span>15 minutes</span><span>10 questions</span><span>10 marks</span></div>
-            <a href="/instructions?exam=java" class="btn btn-primary">View exam</a>
-        </article>
-        <article class="exam-card surface-card">
-            <span class="action-icon">DS</span>
-            <h3>Data Structures</h3>
-            <p>Explore core structures, algorithms, and problem-solving concepts.</p>
-            <div class="exam-meta"><span>15 minutes</span><span>10 questions</span><span>10 marks</span></div>
-            <a href="/instructions?exam=ds" class="btn btn-primary">View exam</a>
-        </article>
-        <article class="exam-card surface-card">
-            <span class="action-icon">DB</span>
-            <h3>Database Management System</h3>
-            <p>Review relational databases, SQL, keys, and normalization.</p>
-            <div class="exam-meta"><span>15 minutes</span><span>10 questions</span><span>10 marks</span></div>
-            <a href="/instructions?exam=dbms" class="btn btn-primary">View exam</a>
-        </article>
-        <article class="exam-card surface-card">
-            <span class="action-icon">WT</span>
-            <h3>Web Technology</h3>
-            <p>Check your understanding of web standards and browser technologies.</p>
-            <div class="exam-meta"><span>15 minutes</span><span>10 questions</span><span>10 marks</span></div>
-            <a href="/instructions?exam=web" class="btn btn-primary">View exam</a>
+        <article class="exam-card surface-card" th:each="exam : ${exams}">
+            <span class="action-icon"
+                  th:text="${#strings.toUpperCase(#strings.substring(exam.key, 0, 1))}">E</span>
+            <h3 th:text="${exam.value}">Subject</h3>
+            <p>Review the subject instructions and test your knowledge.</p>
+            <div class="exam-meta">
+                <span>15 minutes</span>
+                <span th:text="${questionCounts[exam.key] + ' questions'}">0 questions</span>
+                <span th:text="${questionCounts[exam.key] + ' marks'}">0 marks</span>
+            </div>
+            <a th:href="@{/instructions(exam=${exam.key})}" class="btn btn-primary">View exam</a>
         </article>
     </section>
 </main>

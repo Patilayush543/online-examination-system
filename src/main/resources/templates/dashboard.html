@@ -127,7 +127,7 @@
         <div class="hero-avatar" aria-hidden="true" th:text="${#strings.substring(studentName, 0, 1)}">S</div>
     </section>
     <section class="stats-grid" aria-label="Exam overview">
-        <article class="stat-card"><span>Available subjects</span><strong>04</strong></article>
+        <article class="stat-card"><span>Available subjects</span><strong th:text="${subjectCount}">4</strong></article>
         <article class="stat-card"><span>Exam duration</span><strong>15 min</strong></article>
         <article class="stat-card"><span>Passing score</span><strong>40%</strong></article>
     </section>
